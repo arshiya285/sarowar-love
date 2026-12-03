@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>A Little World for Sarowar ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#f6a9bd;--deep:#9f365b;--ink:#492c39;--cream:#fff8f7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7f8,#ffe6ed);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(.98)}
+.screen{min-height:100vh;display:grid;place-items:center;padding:24px}.panel{width:min(760px,100%);background:#ffffffdf;border:1px solid #fff;border-radius:28px;padding:clamp(24px,5vw,52px);box-shadow:0 20px 70px #a84e6b20;text-align:center}
+h1,h2,h3{font-family:'Playfair Display',serif}h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.08;margin:12px 0}h2{font-size:clamp(1.8rem,5vw,2.7rem);margin:0 0 12px}p{line-height:1.8;color:#755866}.eyebrow{color:var(--deep);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
+.heart{font-size:3rem;animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+input{width:min(280px,100%);padding:15px;border:1px solid #edc2cf;border-radius:14px;text-align:center;letter-spacing:.3em;font-size:1.2rem;outline-color:var(--pink);margin:10px 0}
+.btn{background:var(--deep);color:white;padding:14px 22px;border-radius:999px;font-weight:700;margin:6px;box-shadow:0 8px 18px #9f365b22}.btn.light{background:#ffe3eb;color:var(--deep)}.btn.outline{background:white;color:var(--deep);border:1px solid #efbdcb}
+.hidden{display:none!important}.error{color:#b32650;min-height:24px;font-size:.9rem}
+main{max-width:1000px;margin:auto;padding:28px 18px 80px}.top{text-align:center;padding:48px 10px 28px}.section{background:#ffffffdf;border:1px solid white;border-radius:24px;padding:clamp(22px,4vw,36px);margin:20px 0;box-shadow:0 12px 40px #a84e6b12}.letter{font-family:'Playfair Display',serif;font-size:1.16rem;line-height:2;color:#694253;text-align:left;white-space:pre-line}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.choice{background:#fff0f4;border:1px solid #f4c8d4;color:#7c3450;border-radius:18px;padding:13px 17px}.choice.selected{background:#9f365b;color:white}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:17px}.caption{text-align:center;font-size:.85rem;margin:7px}
+.actions{text-align:center}.qr-wrap{display:grid;place-items:center;gap:12px}.qr-wrap img{width:190px;height:190px;padding:10px;background:white;border-radius:15px}.small{font-size:.82rem;color:#967b88}
+footer{text-align:center;color:#9b7787;padding:30px}.toast{color:var(--deep);font-weight:700;min-height:24px}
+.float-heart{position:fixed;bottom:-30px;pointer-events:none;animation:floatUp 4s linear forwards;z-index:9}@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:520px){.panel{border-radius:22px}.gallery img{height:190px}}
+</style>
+</head>
+<body>
+<section class="screen" id="lockScreen">
+ <div class="panel">
+  <div class="heart">♡</div><div class="eyebrow">A little surprise for</div>
+  <h1>Sarowar</h1>
+  <p>Some doors open with a key. This one opens with a little secret.</p>
+  <form id="pinForm"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Secret PIN" required><br><button class="btn" type="submit">Unlock my heart</button></form>
+  <div class="error" id="pinError"></div><div class="small">Hint: the four digits we chose ♡</div>
+ </div>
+</section>
+<main id="loveSite" class="hidden">
+ <header class="top"><div class="eyebrow">A tiny corner of the internet, made with love</div><h1>For you, Sarowar ♡</h1><p>Because some people make ordinary days feel a little more magical.</p><div class="heart">💗</div></header>
+ <section class="section"><h2>Our little story</h2><p>Every lovely story begins with a moment — a conversation, a smile, a laugh, or simply the feeling that someone is becoming special. Somewhere along the way, you became one of my favourite thoughts. I made this little page to remind you that you are appreciated, cared for, and worth celebrating.</p><p>There is no perfect way to describe affection. Sometimes it is in the smallest things: checking in, remembering details, sharing silly jokes, and choosing to make time for each other. This is my small reminder that you matter to me. ♡</p></section>
+ <section class="section"><h2>A letter for you 💌</h2><div class="letter">Dear Sarowar,
+
+I wanted to make something that feels a little more personal than an ordinary message. So here it is — a small collection of words, colours, and memories made just for you.
+
+Thank you for the smiles, the little moments, and the happiness you bring. I hope life gives you countless reasons to smile, and I hope you never forget how special you are.
+
+If I could wish one thing for you, it would be that you always feel valued, supported, and loved — not just today, but on all the ordinary days too.
+
+With lots of love,
+Someone who thinks you're wonderful ♡</div></section>
+ <section class="section"><h2>Our date, your choice ✨</h2><p>If we could plan a lovely day together, what would you choose?</p><div class="choices" id="dateChoices"><button class="choice">☕ Cozy café date</button><button class="choice">🌅 Sunset walk</button><button class="choice">🎬 Movie and snacks</button><button class="choice">🌸 A little adventure</button></div><p class="toast" id="dateResult"></p><p>How do you feel most loved?</p><div class="choices" id="loveChoices"><button class="choice">💬 Kind words</button><button class="choice">⏳ Quality time</button><button class="choice">🎁 Thoughtful surprises</button><button class="choice">🤗 Hugs and affection</button></div><p class="toast" id="loveResult"></p></section>
+ <section class="section"><h2>Little moments, lovely feelings 📸</h2><p>A few romantic snapshots to brighten your day. Tap “Surprise me” for a random arrangement.</p><div class="gallery" id="gallery">
+  <div><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80" alt="Couple holding hands"><div class="caption">Together is a lovely place</div></div>
+  <div><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="Golden sunset"><div class="caption">A little golden-hour magic</div></div>
+  <div><img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=80" alt="Pink flowers"><div class="caption">Flowers, just because</div></div>
+  <div><img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=700&q=80" alt="Romantic lights"><div class="caption">A thousand tiny lights</div></div>
+ </div><div class="actions"><button class="btn light" id="shuffle">Surprise me ♡</button></div></section>
+ <section class="section actions"><h2>One little question… 💍</h2><p>Will you make more beautiful memories with me?</p><button class="btn" id="yesBtn">YES! 💗</button><button class="btn light" id="hugBtn">Hug first 🤗</button><button class="btn outline" id="readBtn">Read again 💌</button><p class="toast" id="answer"></p></section>
+ <section class="section"><h2>Keep this little surprise close 📱</h2><p>After publishing this website, paste its GitHub Pages address below to create a QR code that opens it.</p><input id="siteUrl" type="url" placeholder="https://username.github.io/repository/"><div class="qr-wrap"><button class="btn light" id="makeQr">Create my QR code</button><img id="qrImage" class="hidden" alt="QR code for this website"><div class="small" id="qrHint">The QR code will appear here.</div></div></section>
+ <footer>Made with care, just for Sarowar ♡</footer>
+</main>
+<script>
+const PIN="1234";
+const $=id=>document.getElementById(id);
+$("pinForm").addEventListener("submit",e=>{e.preventDefault();if($("pin").value===PIN){$("lockScreen").classList.add("hidden");$("loveSite").classList.remove("hidden");burst(14)}else{$("pinError").textContent="That isn't the secret code. Try again, sweetheart ♡";$("pin").value="";}});
+function setupChoices(id,resultId,prefix){document.querySelectorAll("#"+id+" .choice").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#"+id+" .choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$(resultId).textContent=prefix+b.textContent+" — saved in this little moment ♡";burst(3)}))}
+setupChoices("dateChoices","dateResult","Your date choice: ");setupChoices("loveChoices","loveResult","You feel loved through: ");
+$("shuffle").addEventListener("click",()=>{const g=$("gallery");for(let i=g.children.length;i>=0;i--)g.appendChild(g.children[Math.random()*g.children.length|0]);burst(8)});
+function burst(n){const symbols=["💗","💕","♡","💖","✨"];for(let i=0;i<n;i++){const el=document.createElement("span");el.className="float-heart";el.textContent=symbols[Math.random()*symbols.length|0];el.style.left=Math.random()*100+"vw";el.style.fontSize=(18+Math.random()*22)+"px";el.style.animationDuration=(2.5+Math.random()*2)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),5000)}}
+$("yesBtn").onclick=()=>{$("answer").textContent="YAY! Here's to more smiles, hugs, and memories together! 💗";burst(45)};
+$("hugBtn").onclick=()=>{$("answer").textContent="Sending you the biggest, warmest virtual hug! 🤗💞";burst(20)};
+$("readBtn").onclick=()=>{document.querySelector(".letter").scrollIntoView({behavior:"smooth",block:"center"});$("answer").textContent="Every word is still here, just for you. 💌"};
+$("makeQr").onclick=()=>{const url=$("siteUrl").value.trim();if(!/^https:\/\/.+/.test(url)){$("qrHint").textContent="Please enter your full published HTTPS website address first.";return}$("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(url);$("qrImage").classList.remove("hidden");$("qrHint").textContent="Scan this code to open your surprise. ♡"};
+setInterval(()=>{if(!$("loveSite").classList.contains("hidden")&&Math.random()>.45)burst(1)},6500);
+</script>
+</body></html>
